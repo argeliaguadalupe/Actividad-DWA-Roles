@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo ARIA: diálogo, botón y alerta</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Botón para abrir el diálogo -->
+  <button id="abrirDialogo">Abrir diálogo</button>
+
+  <!-- Fondo oscuro + diálogo -->
+  <div class="superposicion" id="superposicion">
+    <div role="dialog" aria-etiquetado-por="tituloDialogo" aria-descrito-por="descripcionDialogo" aria-modal="true">
+      <h2 id="tituloDialogo">Confirmar acción</h2>
+      <p id="descripcionDialogo">¿Estás seguro de que deseas eliminar este elemento?</p>
+
+      <!-- Alerta dentro del diálogo -->
+      <div role="alerta">
+        ⚠️ Esta acción no se puede deshacer.
+      </div>
+
+      <button id="confirmarBtn">Sí, eliminar</button>
+      <button id="cerrarDialogo">Cancelar</button>
+    </div>
+  </div>
+
+  <script>
+    const abrirBtn = document.getElementById('abrirDialogo');
+    const cerrarBtn = document.getElementById('cerrarDialogo');
+    const superposicion = document.getElementById('superposicion');
+
+    abrirBtn.addEventListener('click', () => {
+      superposicion.style.display = 'flex';
+    });
+
+    cerrarBtn.addEventListener('click', () => {
+      superposicion.style.display = 'none';
+    });
+
+    // Cerrar al hacer clic fuera del diálogo
+    superposicion.addEventListener('click', (e) => {
+      if (e.target === superposicion) {
+        superposicion.style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
